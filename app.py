@@ -28,11 +28,21 @@ def upload():
          return render_template("index.html", error="No file selected")
      if not allowed_file(image.filename):
           return render_template("index.html", error="Only PNG, JPEG, JFIF, WEBP, GIF, and BMP images are allowed")
+     character_set = request.form.get("character_set", "default")
+
+     ascii_styles = {
+         "default": "@%#*+=-:. ",
+         "simple": "@#:. ",
+         "detailed": "$@B%8&WM#*oahkbdpqwmZO0QLCJUYXzcvunxrjft/|()1{}[]?-_+~<>i!lI;:,\"^` ",
+         "block": "█▓▒░ ",
+         "symbol": "◆◇●○■□▲△ "
+     }
      try:
           img = Image.open(image)
           grayimage = grayscale(img)
           smallimage = resize_image(grayimage)
-          asciiimage = convert_to_ascii(smallimage)     
+          ascii_chars=ascii_styles.get(character_set,ascii_styles["default"])
+          asciiimage = convert_to_ascii(smallimage , ascii_chars)
      except UnidentifiedImageError:
           return render_template("index.html", error="Invalid image file")
      except OSError:

@@ -35,12 +35,8 @@ def grayscale(img):
     return grayimage
 
 
-"""------------------ascii preset-------------"""
-ascii_chars = "@%#*+=-:. "
-
-
 """-------------------resizing of image-------------------"""
-def resize_image(grayimage, new_width=150):
+def resize_image(grayimage, new_width=160):
     new_height = int((new_width * grayimage.height // grayimage.width)*0.5)
     smallimage = grayimage.resize((new_width, new_height),Image.Resampling.LANCZOS)
     return smallimage

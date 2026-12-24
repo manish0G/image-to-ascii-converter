@@ -14,6 +14,14 @@
         <img id="preview" alt="Selected image" width="200" {% if image_data %}
             src="data:{{image_mimetype}};base64,{{image_data}}" style="display: block;" {% else%} style="display: none;"
             {% endif %}>
+        <label for="character_set">ASCII Style:</label>
+        <select name="character_set" id="character_set">
+            <option value="default">Default</option>
+            <option value="simple">Simple</option>
+            <option value="detailed">Detailed</option>
+            <option value="block">Block</option>
+            <option value="symbols">Symbols</option>
+        </select>
         <button type="submit">Convert to ASCII</button>
     </form>
     {% if error %}
