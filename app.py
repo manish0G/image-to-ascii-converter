@@ -34,7 +34,9 @@ def upload():
      if image and image.filename:
          if not allowed_file(image.filename):
              return render_template("index.html", error="Unsupported image format")
-
+         old_image_path = session.get("image_path")
+         if old_image_path and os.path.exists(old_image_path):
+               os.remove(old_image_path)
          image_id = str(uuid.uuid4())
          extension = image.filename.rsplit(".", 1)[1].lower()
          image_path = os.path.join(UPLOAD_FOLDER, image_id + "." + extension)
