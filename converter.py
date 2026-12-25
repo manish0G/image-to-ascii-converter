@@ -36,8 +36,15 @@ def grayscale(img):
 
 
 """-------------------resizing of image-------------------"""
-def resize_image(grayimage, new_width=160):
-    new_height = int((new_width * grayimage.height // grayimage.width)*0.5)
+def resize_image(grayimage):
+    width, height = grayimage.size
+    if(height>width):
+        new_height=200
+        new_width = int((new_height * width / height)*2)
+    else:
+        new_width=200
+        new_height = int((new_width * height / width)*0.5)
+
     smallimage = grayimage.resize((new_width, new_height),Image.Resampling.LANCZOS)
     return smallimage
 
